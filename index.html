@@ -23,7 +23,7 @@
   <meta name="twitter:title" content="Business Automation & AI Tools for MSMEs | Go Systematic" />
   <meta name="twitter:description" content="Automate tasks, sales, WhatsApp & operations with the right AI tools plus hands-on setup and coaching. Serving MSMEs across India." />
   <meta property="og:site_name" content="Go Systematic" />
-  <meta property="og:locale" content="en_IN" /> />
+  <meta property="og:locale" content="en_IN" />
   <meta property="og:title" content="Go Systematic, Business Automation & AI Advisory" />
   <meta property="og:description" content="We bring the best tools + the guidance to actually use them." />
   <meta property="og:url" content="https://gosystematic.in" />
@@ -58,7 +58,7 @@
       --container: 1120px;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
     body { font-family: var(--font-body); background: var(--white); color: var(--text-body); line-height: 1.6; -webkit-font-smoothing: antialiased; }
     a { text-decoration: none; color: inherit; }
     img { display: block; max-width: 100%; }
@@ -67,12 +67,23 @@
 
     /* ── NAV ── */
     nav {
-      position: relative;
+      position: sticky;
+      top: 0;
       z-index: 100;
       background: var(--navy-deep);
       border-bottom: 1px solid var(--border);
+      transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    nav.nav-scrolled {
+      background: rgba(10,19,40,0.82);
+      backdrop-filter: saturate(180%) blur(14px);
+      -webkit-backdrop-filter: saturate(180%) blur(14px);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.28);
+      border-bottom-color: rgba(255,255,255,0.06);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; transition: height 0.3s ease; }
+    nav.nav-scrolled .nav-inner { height: 58px; }
+    nav.nav-scrolled .nav-logo img { height: 32px; transition: height 0.3s ease; }
     .nav-logo img { height: 38px; width: auto; }
     .nav-links { display: flex; align-items: center; gap: 26px; }
     .nav-links a { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.7); transition: color 0.2s; white-space: nowrap; }
@@ -611,7 +622,7 @@
       .stat-block:nth-child(3)::after { display: none; }
       .testi-grid { grid-template-columns: repeat(2, 1fr); }
     }
-    @media (max-width: 768px) { .nav-links { display: none; flex-direction: column; align-items: stretch; position: absolute; top: 68px; left: 0; right: 0; background: var(--navy-deep); border-bottom: 1px solid var(--border); box-shadow: 0 16px 40px rgba(0,0,0,0.35); padding: 0; gap: 0; max-height: calc(100vh - 68px); overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    @media (max-width: 768px) { nav.nav-scrolled .nav-inner { height: 68px; } .nav-links { display: none; flex-direction: column; align-items: stretch; position: absolute; top: 100%; left: 0; right: 0; background: var(--navy-deep); border-bottom: 1px solid var(--border); box-shadow: 0 16px 40px rgba(0,0,0,0.35); padding: 0; gap: 0; max-height: calc(100vh - 68px); overflow-y: auto; -webkit-overflow-scrolling: touch; }
       .nav-links.open { display: flex; }
       .nav-links li { border-bottom: 1px solid var(--border); }
       .nav-links a { display: block; padding: 14px 24px; font-size: 15px; }
@@ -1394,6 +1405,18 @@
       }
     });
   });
+
+  // Compact / translucent nav once the page is scrolled.
+  (function () {
+    var nav = document.querySelector("nav");
+    if (!nav) return;
+    var onScroll = function () {
+      if (window.scrollY > 20) nav.classList.add("nav-scrolled");
+      else nav.classList.remove("nav-scrolled");
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  })();
 
   // Scroll-reveal (progressive enhancement). Skipped for reduced-motion or no IntersectionObserver,
   // so content is never hidden if JS or animation is unavailable.
